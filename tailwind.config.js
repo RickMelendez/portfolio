@@ -20,6 +20,9 @@ module.exports = {
       fontFamily: {
         orbitron: ["var(--font-orbitron)", "sans-serif"],
         inter: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -62,6 +65,14 @@ module.exports = {
         "cosmic-blue": "#0A1628",
         "space-dark": "#050810",
         "panel-bg": "rgba(10, 22, 40, 0.7)",
+        // v3 design palette
+        ink: "#05070d",
+        mist: "#e8ecf4",
+        dim: "#8d97ab",
+        line: "rgba(160,185,230,0.16)",
+        sky: "#7cc4ff",
+        iris: "#b7a6ff",
+        mint: "#6fe3d2",
       },
       borderRadius: {
         lg: "var(--radius)",

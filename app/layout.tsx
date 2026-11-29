@@ -1,43 +1,35 @@
-import type { Metadata } from 'next'
-import { Orbitron, Inter, Barlow_Condensed, Barlow, Fira_Code } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
-
-const orbitron = Orbitron({
-  subsets: ['latin'],
-  variable: '--font-orbitron',
-  display: 'swap',
-})
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-sans',
   display: 'swap',
 })
 
-const barlowCondensed = Barlow_Condensed({
+const interTight = Inter_Tight({
   subsets: ['latin'],
-  weight: ['300', '400', '600', '700', '800', '900'],
-  variable: '--font-barlow-condensed',
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
   display: 'swap',
 })
 
-const barlow = Barlow({
+const mono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-barlow',
-  display: 'swap',
-})
-
-const firaCode = Fira_Code({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-fira-code',
+  variable: '--font-mono',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Ricardo Sánchez Meléndez | Full Stack Developer',
-  description: 'Full Stack Developer & Cloud Engineer specializing in serverless architectures, AWS Lambda, TypeScript, and AI-powered applications.',
+  title: 'Ricardo Sánchez Meléndez | Software Engineer',
+  description:
+    'Software engineer in Puerto Rico. Backend services on AWS, testing, reliability and cloud. Software Developer at Evertec.',
+}
+
+export const viewport: Viewport = {
+  themeColor: '#05070d',
 }
 
 export default function RootLayout({
@@ -46,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${orbitron.variable} ${inter.variable} ${barlowCondensed.variable} ${barlow.variable} ${firaCode.variable}`}>
-      <body className="font-inter antialiased">{children}</body>
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${mono.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }
