@@ -6,7 +6,8 @@ import { motion, useScroll, useSpring } from "motion/react"
 import Gate from "./Gate"
 import { Hero, Strip, Areas, Experience, Projects, Stack, Contact } from "./Sections"
 import { ReducedCtx } from "./ui"
-import { NAV, LINKS } from "./data"
+import { NAV } from "./data"
+import { EmailMenu } from "./EmailMenu"
 
 // three.js touches window and WebGL, so it only ever loads in the browser.
 const Scene = dynamic(() => import("./Scene"), { ssr: false })
@@ -49,9 +50,7 @@ function Nav({ on }: { on: boolean }) {
               </a>
             ))}
           </nav>
-          <a href={`mailto:${LINKS.email}`} className="btn btn-solid !px-4 !py-1.5 !text-[13px]">
-            Email
-          </a>
+          <EmailMenu label="Email" className="btn btn-solid !px-4 !py-1.5 !text-[13px]" />
         </div>
       </div>
       <motion.div style={{ scaleX: w }} className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-sky via-iris to-mint" />
