@@ -165,7 +165,11 @@ export function Projects() {
                 {p.points.map((x) => (<li key={x} className="relative pl-4"><span className="absolute left-0 top-[0.65em] h-1 w-1 rounded-full bg-sky/80" />{x}</li>))}
               </ul>
               <div className="mt-6 flex flex-wrap gap-2">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
-              <a href={p.link} target="_blank" rel="noreferrer" className="link-u mt-6 inline-flex items-center gap-2 pt-1 text-sm text-sky">{p.linkLabel} <Arrow /></a>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 pt-1">
+                {p.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="link-u inline-flex items-center gap-2 text-sm text-sky">{l.label} <Arrow /></a>
+                ))}
+              </div>
             </Tilt>
           </Reveal>
         ))}

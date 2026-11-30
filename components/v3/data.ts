@@ -5,6 +5,8 @@ export const LINKS = {
   resume: 'https://docs.google.com/document/d/1EeJ0ZIdcICSkOnW_ZwjjMb-sVZNZY25o1ZUs_rtnE6A/edit?usp=sharing',
   email: 'rickmelendez001@gmail.com',
   monitor: 'https://watchly-8x9.pages.dev',
+  hbnbSite: 'https://hbnb-web.vercel.app',
+  hbnbApi: 'https://hbnb-api.onrender.com',
 }
 
 export const NAV: [string, string][] = [
@@ -25,10 +27,10 @@ export const QUICK: [string, string][] = [
 
 export const AREAS = [
   { n: '01', title: 'Backend', text: 'Node.js and TypeScript services on AWS Lambda behind API Gateway. On my own projects I write REST APIs in Flask and Express.' },
-  { n: '02', title: 'Systems', text: 'I started with C and data structures at Holberton, and I work comfortably in Linux, Docker and Nginx. HBnB runs on Docker Compose with Nginx in front of Gunicorn.' },
+  { n: '02', title: 'Systems', text: 'I started with C and data structures at Holberton, and I work comfortably in Linux, Docker and Nginx. The HBnB API runs in Docker under Gunicorn as a non-root user.' },
   { n: '03', title: 'Reliability', text: 'Structured logs with Lambda Powertools, timing around HTTP calls and DynamoDB queries, and CloudWatch Logs Insights to find cold-start regressions and timeout spikes.' },
   { n: '04', title: 'Testing', text: 'Jest and ts-mockito suites at 85%+ coverage across the service handlers. A DynamoDB mock of the production endpoints cut the integration-test cycle by about 40%.' },
-  { n: '05', title: 'Cloud', text: 'Lambda, API Gateway, DynamoDB and CloudWatch, with CodePipeline quality gates before every deploy. Side projects live on Cloudflare, Vercel and Railway.' },
+  { n: '05', title: 'Cloud', text: 'Lambda, API Gateway, DynamoDB and CloudWatch, with CodePipeline quality gates before every deploy. Side projects live on Cloudflare, Vercel, Render and Railway.' },
 ]
 
 export const STATS = [
@@ -49,16 +51,21 @@ export const EVERTEC_POINTS = [
 
 export const PROJECTS = [
   {
-    title: 'Website Monitor', link: LINKS.monitor, linkLabel: 'watchly-8x9.pages.dev',
+    title: 'Website Monitor',
+    links: [{ href: LINKS.monitor, label: 'watchly-8x9.pages.dev' }],
     text: 'A site that watches other sites: uptime, performance, and a downtime alert when something goes down.',
     points: ['APIs for monitoring jobs, and a UI that updates as checks come in', 'Alerts, logs and charts built with Recharts', 'Runs in Docker and is deployed on Cloudflare'],
     stack: ['React', 'Tailwind CSS', 'Flask', 'SQLite', 'Docker', 'Cloudflare', 'Recharts'],
   },
   {
-    title: 'HBnB Evolution', link: LINKS.github, linkLabel: 'github.com/RickMelendez',
-    text: 'An Airbnb-style rental app with users, listings, reviews and amenities.',
-    points: ['REST APIs for the core domain, with PostgreSQL and SQLAlchemy', 'JWT login and roles, so admins and regular users get different access', 'Docker Compose, with Nginx as the reverse proxy and Gunicorn running the app'],
-    stack: ['Python', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'Docker', 'JWT', 'Nginx', 'Gunicorn'],
+    title: 'HBnB',
+    links: [
+      { href: LINKS.hbnbSite, label: 'Live site' },
+      { href: LINKS.hbnbApi, label: 'API and Swagger' },
+    ],
+    text: 'An Airbnb-style rental site for stays in Puerto Rico: browse places, sign up, and leave reviews tied to your account.',
+    points: ['Flask REST API on PostgreSQL (Neon) with SQLAlchemy, foreign keys and cascading deletes', 'JWT login with ownership rules: hosts edit their own places, guests their own reviews', 'React and TypeScript front end on Vercel, API in Docker on Render, 110 tests across both'],
+    stack: ['Python', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'JWT', 'Docker', 'React', 'TypeScript', 'Vite'],
   },
 ]
 
@@ -66,7 +73,7 @@ export const STACK: [string, string[]][] = [
   ['Languages', ['TypeScript', 'Python', 'C', 'SQL', 'HTML', 'CSS']],
   ['Backend', ['Node.js', 'Flask', 'Express', 'REST APIs', 'Axios']],
   ['Cloud and serverless', ['AWS Lambda', 'API Gateway', 'DynamoDB', 'CloudWatch', 'CodePipeline', 'CodeCommit']],
-  ['DevOps', ['Docker', 'GitHub Actions', 'Cloudflare', 'Railway', 'Vercel', 'Nginx']],
+  ['DevOps', ['Docker', 'GitHub Actions', 'Cloudflare', 'Railway', 'Render', 'Vercel', 'Nginx']],
   ['Databases', ['PostgreSQL', 'MySQL', 'Redis', 'SQLite']],
   ['Testing and tools', ['Jest', 'Vitest', 'Postman', 'ts-mockito', 'Jira', 'Git', 'Linux']],
   ['Security and logging', ['ISO 9564', '3DES', 'PCI-DSS', 'Lambda Powertools', 'Structured logging', 'Latency tracing']],
