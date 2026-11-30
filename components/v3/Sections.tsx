@@ -5,6 +5,7 @@ import Image from "next/image"
 import { motion, useScroll, useTransform } from "motion/react"
 import { Reveal, Heading, Counter, Tilt, Arrow, ReducedCtx, EASE } from "./ui"
 import { LINKS, AREAS, STATS, EVERTEC_POINTS, PROJECTS, STACK, STRIP, QUICK } from "./data"
+import { EmailMenu } from "./EmailMenu"
 
 function SplitWords({ text, start, className = '' }: { text: string; start: boolean; className?: string }) {
   const words = text.split(' ')
@@ -201,9 +202,11 @@ export function Contact() {
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <Reveal>
           <p className="max-w-xl text-lg leading-relaxed text-[#c3cde0]">If you're hiring, or you want to talk about engineering work, email me. I read everything.</p>
-          <a href={`mailto:${LINKS.email}`} className="link-u mt-6 inline-block font-display text-2xl tracking-tight text-white md:text-4xl">{LINKS.email}</a>
+          <div className="mt-6">
+            <EmailMenu label={LINKS.email} align="start" className="link-u inline-block font-display text-2xl tracking-tight text-white md:text-4xl" />
+          </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a className="btn btn-solid" href={`mailto:${LINKS.email}`}>Send an email</a>
+            <EmailMenu label="Send an email" align="start" className="btn btn-solid" />
             <a className="btn btn-ghost" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
             <a className="btn btn-ghost" href={LINKS.github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>
             <a className="btn btn-ghost" href={LINKS.resume} target="_blank" rel="noreferrer">Resume <Arrow /></a>
