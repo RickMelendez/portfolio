@@ -4,7 +4,8 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/ricardosanchez01',
   resume: 'https://docs.google.com/document/d/1EeJ0ZIdcICSkOnW_ZwjjMb-sVZNZY25o1ZUs_rtnE6A/edit?usp=sharing',
   email: 'rickmelendez001@gmail.com',
-  monitor: 'https://watchly-8x9.pages.dev',
+  watchlySite: 'https://watchly-frontend.pages.dev',
+  watchlyCode: 'https://github.com/RickMelendez/watchly',
   hbnbSite: 'https://hbnb-web.vercel.app',
   hbnbApi: 'https://hbnb-api.onrender.com',
 }
@@ -51,11 +52,18 @@ export const EVERTEC_POINTS = [
 
 export const PROJECTS = [
   {
-    title: 'Website Monitor',
-    links: [{ href: LINKS.monitor, label: 'watchly-8x9.pages.dev' }],
-    text: 'A site that watches other sites: uptime, performance, and a downtime alert when something goes down.',
-    points: ['APIs for monitoring jobs, and a UI that updates as checks come in', 'Alerts, logs and charts built with Recharts', 'Runs in Docker and is deployed on Cloudflare'],
-    stack: ['React', 'Tailwind CSS', 'Flask', 'SQLite', 'Docker', 'Cloudflare', 'Recharts'],
+    title: 'Watchly',
+    links: [
+      { href: LINKS.watchlySite, label: 'Live site' },
+      { href: LINKS.watchlyCode, label: 'Code on GitHub' },
+    ],
+    text: 'A monitoring dashboard for websites and AI agents: uptime, response times, incidents and alerts, plus a trace of every step an agent takes.',
+    points: [
+      'A Cloudflare Workers cron checks every site, keeps a 24-hour history per monitor, and emails an alert through Resend when one goes down',
+      'Takes OpenTelemetry traces from your own apps and shows their traffic and AI agent runs: model, tokens, tool calls and failures',
+      'Flask API in Docker on Render with PostgreSQL, React front end with Recharts on Cloudflare Pages',
+    ],
+    stack: ['React', 'Tailwind CSS', 'Recharts', 'Flask', 'PostgreSQL', 'OpenTelemetry', 'Docker', 'Cloudflare', 'Render'],
   },
   {
     title: 'HBnB',
